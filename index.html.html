@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.3 Óptica - Guía de Estudio CECyT 2</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --guinda-ipn: #6a1c32;
+            --guinda-oscuro: #501526;
+            --blanco: #ffffff;
+            --texto: #333333;
+            --fondo: #f4f6f8;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--fondo);
+            color: var(--texto);
+            margin: 0;
+            line-height: 1.6;
+        }
+        header {
+            background-color: var(--guinda-ipn);
+            color: var(--blanco);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            background-color: var(--guinda-oscuro);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav button {
+            background: none;
+            border: none;
+            color: var(--blanco);
+            padding: 12px 15px;
+            cursor: pointer;
+            flex-grow: 1;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        nav button:hover, nav button.active {
+            background-color: #8a2542;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        .slide {
+            display: none;
+            background: var(--blanco);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s;
+        }
+        .slide.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1, h2, h3 { color: var(--guinda-ipn); }
+        .btn-action {
+            background-color: var(--guinda-ipn);
+            color: var(--blanco);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+        .btn-action:hover { background-color: var(--guinda-oscuro); }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card { background: #fafafa; padding: 15px; border-left: 4px solid var(--guinda-ipn); margin-bottom: 15px; }
+        canvas { background: #eef; border: 1px solid #ccc; border-radius: 5px; display: block; margin: 15px auto; max-width: 100%; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 5px; }
+        .form-group input, .form-group select { width: 100%; padding: 8px; box-sizing: border-box; }
+        .question { margin-bottom: 20px; padding: 15px; background: #fdfdfd; border: 1px solid #ddd; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>2.3 Óptica</h1>
+        <p>Guía de Estudio Interactiva para el Sexto Semestre del CECyT 2</p>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" onclick="showSlide(1)">Presentación</button>
+        <button class="nav-btn" onclick="showSlide(2)">Teorías</button>
+        <button class="nav-btn" onclick="showSlide(3)">Propagación</button>
+        <button class="nav-btn" onclick="showSlide(4)">Medición de 'c'</button>
+        <button class="nav-btn" onclick="showSlide(5)">Espectro y Leyes</button>
+        <button class="nav-btn" onclick="showSlide(6)">Espejos</button>
+        <button class="nav-btn" onclick="showSlide(7)">Ej. Resueltos</button>
+        <button class="nav-btn" onclick="showSlide(8)">Retos</button>
+        <button class="nav-btn" onclick="showSlide(9)">Cuestionario</button>
+        <button class="nav-btn" onclick="showSlide(10)">Evaluación</button>
+    </nav>
+
+    <div class="container">
+        <div id="slide1" class="slide active">
+            <h2>Presentación</h2>
+            <div style="text-align: center; margin: 20px 0;">
+                <div style="display:inline-block; padding: 20px; border: 2px solid var(--guinda-ipn); border-radius: 50%; width: 80px; height: 80px; line-height: 80px; font-weight: bold; color: var(--guinda-ipn);">CECyT 2</div>
+            </div>
+            <p>¡Qué tal, colegas y profesores del IPN!</p>
+            <p>Como estudiante de sexto semestre del CECyT 2 "Miguel Bernard", he diseñado este recurso técnico para repasar de manera interactiva los fundamentos de la Óptica, una rama de la física clásica y moderna crucial para nuestra formación académica y tecnológica.</p>
+            <p>A lo largo de estas secciones, profundizaremos en la naturaleza de la luz, su propagación, los hitos históricos en la medición de su velocidad, las leyes que rigen la iluminación y los principios fundamentales de la óptica geométrica aplicados en espejos planos y esféricos.</p>
+        </div>
+
+        <div id="slide2" class="slide">
+            <h2>Teorías de la Naturaleza de la Luz</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Teoría Corpuscular</h3>
+                    <p>Propuesta por <strong>Isaac Newton</strong>. Sugiere que la luz está compuesta por diminutas partículas (corpúsculos) emitidas por fuentes luminosas que viajan en línea recta. Explica perfectamente la reflexión, pero tuvo dificultades iniciales para explicar la refracción y la difracción.</p>
+                </div>
+                <div class="card">
+                    <h3>Teoría Electromagnética</h3>
+                    <p>Desarrollada por <strong>James Clerk Maxwell</strong>. Establece que la luz es una onda electromagnética transversal. Esta teoría unificó la óptica con el electromagnetismo y predijo la velocidad de la luz en el vacío mediante el modelo: $$c = \frac{1}{\sqrt{\varepsilon_0 \mu_0}}$$</p>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Teoría Cuántica (Dualidad Onda-Partícula)</h3>
+                <p>Propuesta inicialmente por <strong>Max Planck</strong> y ampliada por <strong>Albert Einstein</strong> (efecto fotoeléctrico). Establece que la luz se emite y absorbe en paquetes discretos de energía llamados fotones o cuantos. La luz exhibe propiedades de onda en su propagación, pero propiedades de partícula en su interacción con la materia. La energía de un fotón es: $$E = hf$$</p>
+            </div>
+        </div>
+
+        <div id="slide3" class="slide">
+            <h2>Propagación de la Luz</h2>
+            <ul>
+                <li><strong>Reflexión:</strong> El rayo de luz rebota al incidir sobre una superficie. (El ángulo de incidencia es igual al de reflexión).</li>
+                <li><strong>Refracción:</strong> Cambio de dirección y velocidad de la luz al pasar de un medio a otro con distinto índice de refracción.</li>
+                <li><strong>Difracción:</strong> Capacidad de la luz para "rodear" obstáculos o esparcirse al pasar por rendijas estrechas.</li>
+                <li><strong>Interferencia:</strong> Superposición de dos o más ondas luminosas que resulta en zonas de refuerzo (constructiva) o anulación (destructiva).</li>
+                <li><strong>Polarización:</strong> Fenómeno por el cual las oscilaciones del campo eléctrico de la luz se restringen a un solo plano.</li>
+            </ul>
+
+            <hr>
+            <h3>Visor Interactivo: Ley de Snell (Refracción)</h3>
+            <p>Fórmula: $$n_1 \sin(\theta_1) = n_2 \sin(\theta_2)$$</p>
+            <div class="grid-2">
+                <div>
+                    <label>Índice Medio 1 ($n_1$):</label>
+                    <input type="number" id="n1" value="1.0" step="0.1" min="1"> (Ej. Aire = 1.0)
+                    <br><br>
+                    <label>Ángulo Incidente ($\theta_1$ en grados):</label>
+                    <input type="number" id="theta1" value="45" min="0" max="89">
+                    <br><br>
+                    <label>Índice Medio 2 ($n_2$):</label>
+                    <input type="number" id="n2" value="1.5" step="0.1" min="1"> (Ej. Vidrio = 1.5)
+                    <br><br>
+                    <button class="btn-action" onclick="calcularSnell()">Calcular y Dibujar</button>
+                    <p id="resultadoSnell" style="font-weight:bold; color:var(--guinda-ipn);"></p>
+                </div>
+                <div>
+                    <canvas id="canvasSnell" width="300" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide4" class="slide">
+            <h2>Medición de la Velocidad de la Luz ($c$)</h2>
+            <div class="card">
+                <h3>1. Galileo Galilei</h3>
+                <p>Intentó medir $c$ colocando linternas en colinas distantes. Su conclusión empírica fue que la luz era "demasiado rápida" para ser medida con los reflejos humanos. Sirvió para establecer que $c$ no es infinita, pero sí extremadamente alta.</p>
+            </div>
+            <div class="card">
+                <h3>2. Ole Rømer (Olaff-Röemer)</h3>
+                <p>Primera medición cuantitativa (1676). Observó discrepancias en el tiempo de los eclipses de la luna Io de Júpiter dependiendo de si la Tierra se acercaba o alejaba. Calculó un valor aproximado de $2.2 \times 10^8$ m/s.</p>
+            </div>
+            <div class="card">
+                <h3>3. Hippolyte Fizeau</h3>
+                <p>Primer experimento terrestre exitoso (1849). Utilizó una rueda dentada giratoria y un espejo lejano (a 8 km). Ajustando la velocidad de la rueda para bloquear o permitir el paso del reflejo, obtuvo un valor muy cercano: $3.13 \times 10^8$ m/s.</p>
+            </div>
+            <div class="card">
+                <h3>4. Experimento de Michelson-Morley</h3>
+                <p>Diseñado para detectar el "éter luminífero". Utilizó un interferómetro de alta precisión. El resultado fue negativo: no hay éter. Esto demostró experimentalmente que la velocidad de la luz $c$ es invariable sin importar el sistema de referencia, sentando las bases de la Relatividad Especial.</p>
+            </div>
+        </div>
+
+        <div id="slide5" class="slide">
+            <h2>Espectro Electromagnético y Ley de Iluminación</h2>
+            
+            <h3>Espectro Electromagnético</h3>
+            <p>Es la distribución energética del conjunto de las ondas electromagnéticas. El espectro visible para el ojo humano comprende solo una pequeña fracción, con longitudes de onda entre 400 nm (violeta) y 700 nm (rojo).</p>
+            <div style="background: linear-gradient(to right, violet, indigo, blue, green, yellow, orange, red); height: 20px; border-radius:10px; margin-bottom:10px;"></div>
+            <p><em>Orden ascendente en longitud de onda:</em> Rayos Gamma $\rightarrow$ Rayos X $\rightarrow$ UV $\rightarrow$ Visible $\rightarrow$ Infrarrojo $\rightarrow$ Microondas $\rightarrow$ Radio.</p>
+
+            <hr>
+            <h3>Ley de la Iluminación (Fotometría)</h3>
+            <p>La iluminancia o iluminación ($E$) que recibe una superficie es directamente proporcional a la intensidad luminosa ($I$) de la fuente y al coseno del ángulo de incidencia ($\theta$), e inversamente proporcional al cuadrado de la distancia ($d$) que la separa de la fuente.</p>
+            <div class="card" style="text-align: center; font-size: 1.2rem;">
+                $$E = \frac{I \cdot \cos(\theta)}{d^2}$$
+            </div>
+            <p>Donde:<br>
+            $E$ = Iluminación en Lux ($lx$)<br>
+            $I$ = Intensidad en Candelas ($cd$)<br>
+            $d$ = Distancia en metros ($m$)<br>
+            $\theta$ = Ángulo entre el rayo incidente y la normal a la superficie.</p>
+        </div>
+
+        <div id="slide6" class="slide">
+            <h2>Óptica Geométrica: Espejos</h2>
+            
+            <h3>Espejos Planos</h3>
+            <p>La imagen formada es virtual, derecha y del mismo tamaño que el objeto. La distancia del objeto al espejo ($d_o$) es igual a la distancia del espejo a la imagen ($d_i$).</p>
+
+            <h3>Espejos Esféricos</h3>
+            <p>Se dividen en Cóncavos (convergentes) y Convexos (divergentes). Se rigen por la ecuación de los espejos y la ecuación del aumento lateral ($M$):</p>
+            <div class="card" style="text-align: center;">
+                $$\frac{1}{f} = \frac{1}{d_o} + \frac{1}{d_i} \quad \quad \quad M = \frac{h_i}{h_o} = -\frac{d_i}{d_o}$$
+            </div>
+            
+            <h4>Reglas del trazado de rayos:</h4>
+            <ul>
+                <li><strong>Rayo paralelo:</strong> Incide paralelo al eje principal y se refleja pasando por el foco ($F$).</li>
+                <li><strong>Rayo focal:</strong> Pasa por el foco y se refleja paralelo al eje principal.</li>
+                <li><strong>Rayo radial:</strong> Pasa por el centro de curvatura ($C$) y se refleja sobre sí mismo.</li>
+            </ul>
+            <p><em>Nota técnica:</em> En espejos convexos, el foco y el centro de curvatura son virtuales (valores negativos en las ecuaciones).</p>
+        </div>
+
+        <div id="slide7" class="slide">
+            <h2>Problemas Resueltos</h2>
+            
+            <div class="card">
+                <strong>1. Ley de Snell:</strong> Un rayo de luz pasa del aire ($n=1$) a un bloque de vidrio ($n=1.5$) con un ángulo de incidencia de $30^\circ$. Calcula el ángulo de refracción.
+                <p><em>Solución:</em> $$1 \cdot \sin(30^\circ) = 1.5 \cdot \sin(\theta_2)$$
+                $$\sin(\theta_2) = \frac{0.5}{1.5} = 0.333$$
+                $$\theta_2 = \arcsin(0.333) \approx 19.47^\circ$$</p>
+            </div>
+
+            <div class="card">
+                <strong>2. Espejo Cóncavo:</strong> Un objeto se coloca a $30\text{ cm}$ de un espejo cóncavo de distancia focal $f = 10\text{ cm}$. Hallar la posición de la imagen.
+                <p><em>Solución:</em> $$\frac{1}{10} = \frac{1}{30} + \frac{1}{d_i} \implies \frac{1}{d_i} = \frac{1}{10} - \frac{1}{30} = \frac{3-1}{30} = \frac{2}{30}$$
+                $$d_i = 15\text{ cm} \text{ (Imagen Real, frente al espejo)}$$</p>
+            </div>
+
+            <div class="card">
+                <strong>3. Aumento Lateral:</strong> Del problema anterior, calcula el aumento $M$.
+                <p><em>Solución:</em> $$M = -\frac{15}{30} = -0.5$$
+                El signo negativo indica que la imagen está invertida, y el $0.5$ indica que es la mitad del tamaño del objeto original.</p>
+            </div>
+
+            <div class="card">
+                <strong>4. Iluminación:</strong> Una lámpara de $200\text{ cd}$ ilumina una mesa situada a $2\text{ m}$ de distancia directamente debajo de ella ($\theta = 0^\circ$). Calcula la iluminación $E$.
+                <p><em>Solución:</em> $$E = \frac{200 \cdot \cos(0^\circ)}{2^2} = \frac{200 \cdot 1}{4} = 50\text{ lux}$$</p>
+            </div>
+
+            <div class="card">
+                <strong>5. Espejo Convexo:</strong> Un objeto se coloca a $20\text{ cm}$ de un espejo convexo cuya distancia focal es de $-10\text{ cm}$. ¿Dónde se forma la imagen?
+                <p><em>Solución:</em> $$\frac{1}{-10} = \frac{1}{20} + \frac{1}{d_i} \implies \frac{1}{d_i} = -\frac{1}{10} - \frac{1}{20} = \frac{-2-1}{20} = -\frac{3}{20}$$
+                $$d_i = -6.67\text{ cm} \text{ (Imagen Virtual, detrás del espejo)}$$</p>
+            </div>
+        </div>
+
+        <div id="slide8" class="slide">
+            <h2>Retos para el Estudiante Politécnico</h2>
+            <p>Pon a prueba tus conocimientos resolviendo los siguientes problemas en tu cuaderno de apuntes:</p>
+            <ol>
+                <li>Calcula la velocidad de la luz en un diamante cuyo índice de refracción es $n = 2.42$. (Recuerda que $v = c/n$).</li>
+                <li>Si un rayo incide desde el agua ($n=1.33$) hacia el aire ($n=1.00$), calcula el ángulo crítico para que ocurra reflexión total interna.</li>
+                <li>Un objeto de $5\text{ cm}$ de altura se coloca a $15\text{ cm}$ de un espejo cóncavo de radio de curvatura $R = 40\text{ cm}$. Determina la posición y el tamaño de la imagen.</li>
+                <li>Calcula la energía de un fotón de luz violeta con una frecuencia de $7.5 \times 10^{14}\text{ Hz}$. ($h = 6.626 \times 10^{-34}\text{ J}\cdot\text{s}$).</li>
+                <li>¿A qué distancia debe colocarse una pantalla de una fuente puntual de $500\text{ cd}$ para tener una iluminación de $20\text{ lux}$ si la luz incide perpendicularmente?</li>
+                <li>Un espejo esférico convexo para la vigilancia de una tienda tiene un radio de curvatura de $1.5\text{ m}$. Si un cliente está a $3\text{ m}$ del espejo, ¿dónde está su imagen?</li>
+                <li>La longitud de onda de un láser de Helio-Neón es de $632.8\text{ nm}$. Calcula su frecuencia en el vacío.</li>
+                <li>Se necesita una iluminación de $150\text{ lux}$ sobre un escritorio. Si la lámpara se coloca a $1.5\text{ m}$ con un ángulo de incidencia de $30^\circ$, ¿qué intensidad luminosa debe tener el foco?</li>
+                <li>Explica matemáticamente por qué la velocidad de la luz calculada por Fizeau difería ligeramente del valor aceptado actualmente.</li>
+                <li>Demuestra, mediante trazado de rayos, por qué un espejo cóncavo puede actuar como espejo de maquillaje (aumento) cuando la distancia del objeto es menor que la distancia focal.</li>
+            </ol>
+        </div>
+
+        <div id="slide9" class="slide">
+            <h2>Cuestionario Evaluativo (10 Reactivos)</h2>
+            <form id="quizForm">
+                
+                <div class="question">
+                    <p>1. ¿Quién propuso la teoría electromagnética de la luz?</p>
+                    <label><input type="radio" name="q1" value="a"> a) Isaac Newton</label><br>
+                    <label><input type="radio" name="q1" value="b"> b) Max Planck</label><br>
+                    <label><input type="radio" name="q1" value="c"> c) James Clerk Maxwell</label><br>
+                    <label><input type="radio" name="q1" value="d"> d) Albert Einstein</label>
+                </div>
+
+                <div class="question">
+                    <p>2. Fenómeno donde la luz cambia de dirección y velocidad al pasar de un medio transparente a otro:</p>
+                    <label><input type="radio" name="q2" value="a"> a) Reflexión</label><br>
+                    <label><input type="radio" name="q2" value="b"> b) Refracción</label><br>
+                    <label><input type="radio" name="q2" value="c"> c) Difracción</label><br>
+                    <label><input type="radio" name="q2" value="d"> d) Polarización</label>
+                </div>
+
+                <div class="question">
+                    <p>3. ¿Qué experimento demostró la inexistencia del éter y la invariabilidad de 'c'?</p>
+                    <label><input type="radio" name="q3" value="a"> a) Galileo</label><br>
+                    <label><input type="radio" name="q3" value="b"> b) Olaff-Röemer</label><br>
+                    <label><input type="radio" name="q3" value="c"> c) Fizeau</label><br>
+                    <label><input type="radio" name="q3" value="d"> d) Michelson-Morley</label>
+                </div>
+
+                <div class="question">
+                    <p>4. La ecuación E = hf pertenece a la teoría:</p>
+                    <label><input type="radio" name="q4" value="a"> a) Cuántica</label><br>
+                    <label><input type="radio" name="q4" value="b"> b) Corpuscular</label><br>
+                    <label><input type="radio" name="q4" value="c"> c) Electromagnética</label><br>
+                    <label><input type="radio" name="q4" value="d"> d) Relativista</label>
+                </div>
+
+                <div class="question">
+                    <p>5. En un espejo plano, la distancia de la imagen di en relación a la del objeto do es:</p>
+                    <label><input type="radio" name="q5" value="a"> a) Mayor</label><br>
+                    <label><input type="radio" name="q5" value="b"> b) Menor</label><br>
+                    <label><input type="radio" name="q5" value="c"> c) Igual en magnitud</label><br>
+                    <label><input type="radio" name="q5" value="d"> d) Inexistente</label>
+                </div>
+
+                <div class="question">
+                    <p>6. Unidad del Sistema Internacional para la Iluminación (E):</p>
+                    <label><input type="radio" name="q6" value="a"> a) Candela</label><br>
+                    <label><input type="radio" name="q6" value="b"> b) Lumen</label><br>
+                    <label><input type="radio" name="q6" value="c"> c) Lux</label><br>
+                    <label><input type="radio" name="q6" value="d"> d) Watt</label>
+                </div>
+
+                <div class="question">
+                    <p>7. Parte del espectro electromagnético con mayor energía y menor longitud de onda:</p>
+                    <label><input type="radio" name="q7" value="a"> a) Rayos X</label><br>
+                    <label><input type="radio" name="q7" value="b"> b) Rayos Gamma</label><br>
+                    <label><input type="radio" name="q7" value="c"> c) Microondas</label><br>
+                    <label><input type="radio" name="q7" value="d"> d) Luz Visible</label>
+                </div>
+
+                <div class="question">
+                    <p>8. En un espejo convexo, la distancia focal (f) siempre se considera:</p>
+                    <label><input type="radio" name="q8" value="a"> a) Positiva</label><br>
+                    <label><input type="radio" name="q8" value="b"> b) Negativa</label><br>
+                    <label><input type="radio" name="q8" value="c"> c) Cero</label><br>
+                    <label><input type="radio" name="q8" value="d"> d) Infinita</label>
+                </div>
+
+                <div class="question">
+                    <p>9. Primera persona en hacer una medición terrestre exitosa de la velocidad de la luz usando una rueda dentada:</p>
+                    <label><input type="radio" name="q9" value="a"> a) Fizeau</label><br>
+                    <label><input type="radio" name="q9" value="b"> b) Galileo</label><br>
+                    <label><input type="radio" name="q9" value="c"> c) Röemer</label><br>
+                    <label><input type="radio" name="q9" value="d"> d) Michelson</label>
+                </div>
+
+                <div class="question">
+                    <p>10. Si el aumento lateral (M) de un espejo es -2, significa que la imagen es:</p>
+                    <label><input type="radio" name="q10" value="a"> a) Derecha y el doble de grande</label><br>
+                    <label><input type="radio" name="q10" value="b"> b) Invertida y la mitad de grande</label><br>
+                    <label><input type="radio" name="q10" value="c"> c) Invertida y el doble de grande</label><br>
+                    <label><input type="radio" name="q10" value="d"> d) Virtual y del mismo tamaño</label>
+                </div>
+
+                <button type="button" class="btn-action" onclick="calificarCuestionario()">Calificar Cuestionario</button>
+                <div id="quizResult" style="margin-top:20px; font-weight:bold; font-size:1.2rem; color:var(--guinda-ipn);"></div>
+            </form>
+        </div>
+
+        <div id="slide10" class="slide">
+            <h2>Evaluación del Recurso Didáctico</h2>
+            <form id="evalForm" onsubmit="enviarEvaluacion(event)">
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo:</label>
+                    <input type="text" id="nombre" required placeholder="Ingresa tu nombre completo">
+                </div>
+                <div class="form-group">
+                    <label for="grupo">Grupo (Ejemplo: 6IV12):</label>
+                    <input type="text" id="grupo" required pattern="[1-6][A-Z]{2}[0-9]{1,2}" placeholder="Ej. 6IV12">
+                </div>
+                <div class="form-group">
+                    <label for="boleta">Boleta (Ejemplo: 2024021223):</label>
+                    <input type="text" id="boleta" required pattern="[0-9]{10}" placeholder="10 dígitos">
+                </div>
+                <div class="form-group">
+                    <label for="calif">Califica la calidad y utilidad de esta presentación (1-10):</label>
+                    <input type="range" id="calif" min="1" max="10" value="10" oninput="document.getElementById('califValor').innerText = this.value">
+                    <span id="califValor" style="font-weight:bold; color:var(--guinda-ipn);">10</span>
+                </div>
+                <button type="submit" class="btn-action">Enviar Evaluación</button>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        // Lógica de Navegación
+        function showSlide(slideIndex) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById('slide' + slideIndex).classList.add('active');
+            document.querySelectorAll('.nav-btn')[slideIndex - 1].classList.add('active');
+            
+            // Re-render mathjax if needed
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Visor Interactivo Ley de Snell
+        function calcularSnell() {
+            let n1 = parseFloat(document.getElementById('n1').value);
+            let theta1Deg = parseFloat(document.getElementById('theta1').value);
+            let n2 = parseFloat(document.getElementById('n2').value);
+
+            let theta1Rad = theta1Deg * (Math.PI / 180);
+            let sinTheta2 = (n1 * Math.sin(theta1Rad)) / n2;
+
+            let resultText = "";
+            let theta2Deg = 0;
+
+            if (sinTheta2 > 1 || sinTheta2 < -1) {
+                resultText = "¡Reflexión Total Interna! (El rayo no pasa al medio 2)";
+                theta2Deg = null;
+            } else {
+                let theta2Rad = Math.asin(sinTheta2);
+                theta2Deg = theta2Rad * (180 / Math.PI);
+                resultText = `Ángulo de Refracción ($\\theta_2$): ${theta2Deg.toFixed(2)}°`;
+            }
+
+            document.getElementById('resultadoSnell').innerHTML = resultText;
+            if (window.MathJax) MathJax.typesetPromise();
+            dibujarSnell(theta1Deg, theta2Deg);
+        }
+
+        function dibujarSnell(theta1, theta2) {
+            let canvas = document.getElementById('canvasSnell');
+            let ctx = canvas.getContext('2d');
+            let w = canvas.width;
+            let h = canvas.height;
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Dibujar medios
+            ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h/2); // Medio 1
+            ctx.fillStyle = "#d0e0ff"; ctx.fillRect(0, h/2, w, h/2); // Medio 2
+
+            // Dibujar interface y normal
+            ctx.beginPath();
+            ctx.moveTo(0, h/2); ctx.lineTo(w, h/2); // Interface
+            ctx.strokeStyle = "#333"; ctx.stroke();
+
+            ctx.beginPath();
+            ctx.setLineDash([5, 5]);
+            ctx.moveTo(w/2, 0); ctx.lineTo(w/2, h); // Normal
+            ctx.strokeStyle = "#999"; ctx.stroke();
+            ctx.setLineDash([]);
+
+            let origenX = w/2; let origenY = h/2;
+            let longitud = 120;
+
+            // Rayo incidente
+            let rad1 = (90 - theta1) * (Math.PI / 180);
+            let incX = origenX - longitud * Math.cos(rad1);
+            let incY = origenY - longitud * Math.sin(rad1);
+            
+            ctx.beginPath();
+            ctx.moveTo(incX, incY); ctx.lineTo(origenX, origenY);
+            ctx.strokeStyle = "red"; ctx.lineWidth = 2; ctx.stroke();
+
+            // Rayo refractado / reflejado
+            if (theta2 !== null) {
+                let rad2 = (90 - theta2) * (Math.PI / 180);
+                let refX = origenX + longitud * Math.cos(rad2);
+                let refY = origenY + longitud * Math.sin(rad2);
+                ctx.beginPath();
+                ctx.moveTo(origenX, origenY); ctx.lineTo(refX, refY);
+                ctx.strokeStyle = "blue"; ctx.stroke();
+            } else {
+                // Reflexión total interna
+                let radReflex = (90 + theta1) * (Math.PI / 180);
+                let reflexX = origenX + longitud * Math.cos(radReflex);
+                let reflexY = origenY - longitud * Math.sin(radReflex);
+                ctx.beginPath();
+                ctx.moveTo(origenX, origenY); ctx.lineTo(reflexX, reflexY);
+                ctx.strokeStyle = "red"; ctx.stroke();
+            }
+        }
+
+        // Llamar inicialmente para dibujar por defecto
+        window.onload = calcularSnell;
+
+        // Cuestionario Evaluativo
+        function calificarCuestionario() {
+            const respuestasCorrectas = {
+                q1: 'c', q2: 'b', q3: 'd', q4: 'a', q5: 'c',
+                q6: 'c', q7: 'b', q8: 'b', q9: 'a', q10: 'c'
+            };
+            let puntaje = 0;
+            let form = document.getElementById('quizForm');
+
+            for (let q in respuestasCorrectas) {
+                let seleccionado = form.querySelector(`input[name="${q}"]:checked`);
+                if (seleccionado && seleccionado.value === respuestasCorrectas[q]) {
+                    puntaje++;
+                }
+            }
+
+            let resultDiv = document.getElementById('quizResult');
+            resultDiv.innerText = `Tu calificación es: ${puntaje} / 10`;
+            if (puntaje >= 8) {
+                resultDiv.style.color = "green";
+                resultDiv.innerText += " - ¡Excelente dominio del tema Politécnico!";
+            } else {
+                resultDiv.style.color = "var(--guinda-ipn)";
+                resultDiv.innerText += " - Sigue repasando la guía, puedes mejorar.";
+            }
+        }
+
+        // Evaluación del Recurso
+        function enviarEvaluacion(e) {
+            e.preventDefault();
+            let nombre = document.getElementById('nombre').value;
+            let grupo = document.getElementById('grupo').value;
+            let boleta = document.getElementById('boleta').value;
+            let calif = document.getElementById('calif').value;
+
+            alert(`¡Gracias por tu evaluación, ${nombre}!\nDatos registrados:\nGrupo: ${grupo}\nBoleta: ${boleta}\nCalificación otorgada: ${calif}/10\n\n¡Huélum!`);
+            document.getElementById('evalForm').reset();
+            document.getElementById('califValor').innerText = '10';
+        }
+    </script>
+</body>
+</html>
